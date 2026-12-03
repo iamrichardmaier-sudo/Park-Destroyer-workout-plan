@@ -1,8 +1,8 @@
 # Park-Destroyer-workout-plan
 
-A single-page workout app with a training dashboard, streak calendar, and seven
+A single-page workout app with a training dashboard, streak calendar, and eight
 sessions (Park Destroyer, Recovery Pump, No Excuses, Arm Destroyer, The Blitz,
-Core Shredder, Gym Destroyer).
+Core Shredder, Deep Core, Gym Destroyer).
 
 ## The shareable link
 
@@ -119,7 +119,7 @@ to the page — if a run fails, clear it by editing `pd_logs_v1` in local storag
 | Park Destroyer, Recovery Pump | Functional Strength Training |
 | No Excuses, The Blitz | High Intensity Interval Training |
 | Arm Destroyer, Gym Destroyer | Traditional Strength Training |
-| Core Shredder | Core Training |
+| Core Shredder, Deep Core | Core Training |
 
 **No calorie figure is sent.** Without heart rate or body weight any number
 would be invented, and this is a health record. Let Health estimate it, or add
@@ -132,7 +132,7 @@ up → unlock trophies → protect your streak.
 
 **XP and levels.** Every banked session pays out `minutes × 2` plus a bonus for
 how hard the session is (Gym 60, Park Destroyer 40, Arms 30, No Excuses 25,
-Recovery 20, Core Shredder 20, Blitz 15). Each level costs 28% more than the last, and rank
+Recovery 20, Core Shredder 20, Deep Core 25, Blitz 15). Each level costs 28% more than the last, and rank
 titles climb Rookie → Grinder → Warrior → Beast → Savage → Destroyer → Legend →
 Immortal.
 
@@ -162,8 +162,8 @@ Finishing a session banks it:
 
 - Any timed session — hit **✔ DONE** in the timer bar (needs at least 30s on the
   clock, so a stray tap doesn't log a workout).
-- **The Blitz** and **Core Shredder** — log themselves automatically when the
-  circuit runs to the end.
+- **The Blitz**, **Core Shredder** and **Deep Core** — log themselves
+  automatically when the circuit runs to the end.
 
 The homepage dashboard then shows the current and best day streak, total
 sessions, total time trained, and a month calendar where each day is shaded by
@@ -223,4 +223,4 @@ successful connection, so nothing is lost either way.
 | `client_id` | generated on the device; unique per user so a retried upload can't duplicate a session |
 | `local_date` | the day as it looked on the user's clock, since streaks are a local-timezone idea |
 | `duration_seconds` | drives the "trained" total |
-| `session_type` | one of `am`, `pm`, `bw`, `daily`, `arms`, `gym`, `abs` |
+| `session_type` | one of `am`, `pm`, `bw`, `daily`, `arms`, `gym`, `abs`, `deep` |

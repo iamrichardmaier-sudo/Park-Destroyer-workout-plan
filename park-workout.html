@@ -22,6 +22,8 @@
     --teal-dark: #0F766E;
     --pink: #EC4899;
     --pink-dark: #9D174D;
+    --indigo: #6366F1;
+    --indigo-dark: #3730A3;
     --dark: #0D0D0D;
     --mid: #1A1A1A;
     --light: #2A2A2A;
@@ -1029,6 +1031,7 @@
 
   .badge-daily { background: rgba(255,107,26,0.15); color: var(--fire); border: 1px solid rgba(255,107,26,0.3); }
   .badge-abs   { background: rgba(236,72,153,0.15); color: var(--pink); border: 1px solid rgba(236,72,153,0.3); }
+  .badge-deep  { background: rgba(99,102,241,0.15); color: var(--indigo); border: 1px solid rgba(99,102,241,0.3); }
 
   /* ── STICKY RIBBON (workout view) ── */
   .sticky-timer {
@@ -1052,6 +1055,7 @@
   .sticky-timer.session-e { border-bottom-color: var(--purple); }
   .sticky-timer.session-f { border-bottom-color: var(--teal); }
   .sticky-timer.session-g { border-bottom-color: var(--pink); }
+  .sticky-timer.session-h { border-bottom-color: var(--indigo); }
 
   .home-btn {
     font-family: 'Share Tech Mono', monospace;
@@ -1083,6 +1087,7 @@
   .session-e .timer-session-tag { color: var(--purple); }
   .session-f .timer-session-tag { color: var(--teal); }
   .session-g .timer-session-tag { color: var(--pink); }
+  .session-h .timer-session-tag { color: var(--indigo); }
 
   #timer-display {
     font-family: 'Black Ops One', cursive;
@@ -1114,6 +1119,7 @@
   .session-e #progress-bar-mini { background: linear-gradient(90deg, var(--purple-dark), var(--purple)); }
   .session-f #progress-bar-mini { background: linear-gradient(90deg, var(--teal-dark), var(--teal)); }
   .session-g #progress-bar-mini { background: linear-gradient(90deg, var(--pink-dark), var(--pink)); }
+  .session-h #progress-bar-mini { background: linear-gradient(90deg, var(--indigo-dark), var(--indigo)); }
 
   .timer-btns { display: flex; gap: 5px; }
 
@@ -1150,6 +1156,7 @@
   .page-header.arms-header  { background: #1a0d2e; }
   .page-header.gym-header   { background: #0a2420; }
   .page-header.abs-header   { background: #2A0A1B; }
+  .page-header.deep-header  { background: #15152E; }
 
   .superset-block.gym-block { border-left-color: var(--teal); }
   .superset-block.gym-block .superset-label { background: var(--teal-dark); }
@@ -1163,6 +1170,7 @@
 
   .workout-card.card-gym { border-left-color: var(--teal); }
   .workout-card.card-abs { border-left-color: var(--pink); }
+  .workout-card.card-deep { border-left-color: var(--indigo); }
 
   .superset-block.arms-block { border-left-color: var(--purple); }
   .superset-block.arms-block .superset-label { background: var(--purple-dark); }
@@ -1378,6 +1386,10 @@
   .notes-box.abs-notes { background: rgba(236,72,153,0.05); border: 1px solid rgba(236,72,153,0.2); }
   .abs-notes .notes-title { color: var(--pink); }
   .abs-notes .notes-list li::before { color: var(--pink); }
+
+  .notes-box.deep-notes { background: rgba(99,102,241,0.05); border: 1px solid rgba(99,102,241,0.2); }
+  .deep-notes .notes-title { color: var(--indigo); }
+  .deep-notes .notes-list li::before { color: var(--indigo); }
   .ss-connector.fire span { color: var(--fire); }
   .ss-connector.fire .ss-connector-line { background: var(--fire); }
 
@@ -1872,6 +1884,16 @@
       <div class="card-body">
         <div class="card-title">CORE SHREDDER</div>
         <div class="card-meta">10 MIN · 7 EXERCISES × 2 ROUNDS<br>ZERO BREAKS · AUTO TIMER</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+
+    <div class="workout-card card-deep" onclick="goToSession('deep')">
+      <div class="card-badge badge-deep">Every Day</div>
+      <div class="card-icon">🧘</div>
+      <div class="card-body">
+        <div class="card-title">DEEP CORE</div>
+        <div class="card-meta">15 MIN · STABILITY + BREATH CONTROL<br>GUIDED TIMER · LOW IMPACT</div>
       </div>
       <div class="card-arrow">›</div>
     </div>
@@ -2800,6 +2822,66 @@
 </div><!-- /panel-abs -->
 
 <!-- ════════════════════════════
+     DEEP CORE — PELVIC FLOOR + BREATH
+════════════════════════════ -->
+<div class="session-panel" id="panel-deep">
+
+  <div class="blitz-intro">
+    <div class="blitz-intro-title">🧘 DEEP CORE CONTROL</div>
+    <div class="blitz-intro-text">
+      15 minutes of pelvic floor training — the muscle group behind erectile rigidity and
+      ejaculatory control. Strength work, reflex speed, and the ability to fully let go.<br>
+      The release phases are not rest. Learning to relax the floor on command is half of
+      what builds control, so the timer never stops.
+    </div>
+  </div>
+
+  <!-- LIVE INTERVAL DISPLAY -->
+  <div class="interval-display">
+    <div class="interval-num" id="interval-num-deep">PRIME · 1 OF 15</div>
+    <div class="interval-exercise-name" id="interval-ex-name-deep">BREATH RESET</div>
+    <div class="interval-exercise-note" id="interval-ex-note-deep">Hand on belly. Inhale 4s, exhale 6s.</div>
+    <div class="interval-countdown" id="interval-countdown-deep">60</div>
+    <div class="interval-type-tag" id="interval-type-tag-deep">▶ PRESS START TO BEGIN</div>
+    <div class="interval-progress-bar"><div id="interval-fill-deep"></div></div>
+    <div class="interval-controls">
+      <button class="interval-btn" id="blitz-start-btn-deep" onclick="toggleBlitz()">▶ START</button>
+      <button class="interval-btn" id="blitz-reset-btn-deep" onclick="resetBlitz()">Reset</button>
+    </div>
+  </div>
+
+  <!-- EXERCISE QUEUE -->
+  <div class="exercise-queue" id="exercise-queue-deep">
+    <!-- populated by JS -->
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="notes-box deep-notes">
+    <div class="notes-title">🎯 FINDING THE RIGHT MUSCLE</div>
+    <ul class="notes-list">
+      <li><b>The action:</b> draw the base of the penis <i>in and up</i> while tightening as if stopping gas. In a mirror the base retracts and the scrotum lifts slightly. That nod is the correct contraction.</li>
+      <li><b>Not this:</b> clenching the glutes, squeezing the thighs, sucking in the stomach, or bearing down. If your body visibly moves, you are using the wrong muscles.</li>
+      <li><b>Keep breathing.</b> Holding your breath recruits the wrong system and caps how hard the floor can actually work. Exhale into the effort.</li>
+      <li><b>One-off check only:</b> stopping your urine mid-stream identifies the muscle, but never use it as the exercise — repeated interruption risks incomplete emptying and infection.</li>
+    </ul>
+  </div>
+
+  <div class="notes-box deep-notes">
+    <div class="notes-title">⚡ WHY IT'S BUILT THIS WAY</div>
+    <ul class="notes-list">
+      <li><b>Two fibre types, two jobs.</b> Long holds build the tonic endurance that supports rigidity; fast flicks train the reflex burst used for control. Training only one leaves half the result.</li>
+      <li><b>Release is the skill.</b> A chronically tight (hypertonic) floor is associated with <i>worse</i> ejaculatory control, not better. Reverse kegels and the contract→let-go drill are in here deliberately.</li>
+      <li><b>Graded, not just maximal.</b> The Elevator trains hitting 25/50/75% on demand. Control is the ability to choose an intensity, not only to squeeze hard.</li>
+      <li><b>Standing is harder.</b> Working against gravity late in the session is where real-world carryover comes from.</li>
+      <li><b>Timeline:</b> trials of male pelvic floor rehab ran 12 weeks before judging results. Expect weeks, not days — daily consistency beats intensity here.</li>
+      <li><b>Back off if it hurts.</b> Pelvic pain, aching, or symptoms getting worse suggests an already-overactive floor. That needs a pelvic floor physiotherapist, not more squeezing.</li>
+    </ul>
+  </div>
+
+</div><!-- /panel-deep -->
+
+<!-- ════════════════════════════
      ARMS — BANDS + BODYWEIGHT
 ════════════════════════════ -->
 <div class="session-panel" id="panel-arms">
@@ -3422,7 +3504,7 @@
   let seconds = 0;
   let running = false;
   let currentSession = 'am';
-  const totalSecs = { am: 3600, pm: 1800, bw: 1800, daily: 600, arms: 2700, gym: 5400, abs: 600 };
+  const totalSecs = { am: 3600, pm: 1800, bw: 1800, daily: 600, arms: 2700, gym: 5400, abs: 600, deep: 900 };
 
   // ── NAVIGATION ──
   function goToSession(session) {
@@ -3449,8 +3531,9 @@
     const isArms  = session === 'arms';
     const isGym   = session === 'gym';
     const isAbs   = session === 'abs';
+    const isDeep  = session === 'deep';
 
-    ['am','pm','bw','daily','arms','gym','abs'].forEach(s =>
+    ['am','pm','bw','daily','arms','gym','abs','deep'].forEach(s =>
       document.getElementById('panel-' + s).classList.toggle('active', session === s)
     );
 
@@ -3462,8 +3545,9 @@
     if (isArms)  timer.classList.add('session-e');
     if (isGym)   timer.classList.add('session-f');
     if (isAbs)   timer.classList.add('session-g');
+    if (isDeep)  timer.classList.add('session-h');
 
-    const tag = isAM ? 'AM' : isPM ? 'PM' : isBW ? 'BW' : isDaily ? '10' : isArms ? 'ARMS' : isAbs ? 'ABS' : 'GYM';
+    const tag = isAM ? 'AM' : isPM ? 'PM' : isBW ? 'BW' : isDaily ? '10' : isArms ? 'ARMS' : isAbs ? 'ABS' : isDeep ? 'CORE' : 'GYM';
     document.getElementById('timer-session-tag').textContent = tag;
 
     const header = document.getElementById('page-header');
@@ -3474,6 +3558,7 @@
     if (isArms)  header.classList.add('arms-header');
     if (isGym)   header.classList.add('gym-header');
     if (isAbs)   header.classList.add('abs-header');
+    if (isDeep)  header.classList.add('deep-header');
 
     const labels = {
       am:    { label: '// MORNING SESSION //',      h1: 'PARK<br><span>DESTROYER</span>',  meta: '<span class="meta-pill">⏱ 60 MIN</span><span class="meta-pill">🔥 FULL BODY HYPERTROPHY</span><span class="meta-pill">🏋 BANDS + BODYWEIGHT</span><span class="meta-pill">NO MERCY</span>' },
@@ -3482,14 +3567,15 @@
       daily: { label: '// DAILY NON-NEGOTIABLE //', h1: 'THE<br><span>BLITZ</span>',        meta: '<span class="meta-pill">🔥 10 MIN</span><span class="meta-pill">⚡ ZERO BREAKS</span><span class="meta-pill">💀 EVERY SINGLE DAY</span>' },
       arms:  { label: '// ARMS SPECIALIZATION //',  h1: 'ARM<br><span>DESTROYER</span>',   meta: '<span class="meta-pill">💪 45 MIN</span><span class="meta-pill">🎯 BICEPS + TRICEPS + FOREARMS</span><span class="meta-pill">🏋 BANDS + BODYWEIGHT</span>' },
       gym:   { label: '// GYM SESSION //',          h1: 'GYM<br><span>DESTROYER</span>',   meta: '<span class="meta-pill">⏱ 90 MIN</span><span class="meta-pill">🔥 FULL BODY HYPERTROPHY</span><span class="meta-pill">🏋 DUMBBELLS + CABLES + BAR</span><span class="meta-pill">NO MERCY</span>' },
-      abs:   { label: '// DAILY CORE CIRCUIT //',   h1: 'CORE<br><span>SHREDDER</span>',   meta: '<span class="meta-pill">🎯 10 MIN</span><span class="meta-pill">🔁 7 EXERCISES × 2 ROUNDS</span><span class="meta-pill">⚡ ZERO BREAKS</span><span class="meta-pill">EVERY DAY</span>' }
+      abs:   { label: '// DAILY CORE CIRCUIT //',   h1: 'CORE<br><span>SHREDDER</span>',   meta: '<span class="meta-pill">🎯 10 MIN</span><span class="meta-pill">🔁 7 EXERCISES × 2 ROUNDS</span><span class="meta-pill">⚡ ZERO BREAKS</span><span class="meta-pill">EVERY DAY</span>' },
+      deep:  { label: '// DEEP CORE CONTROL //',    h1: 'DEEP<br><span>CORE</span>',       meta: '<span class="meta-pill">🧘 15 MIN</span><span class="meta-pill">🫁 BREATH + CONTROL</span><span class="meta-pill">⚡ GUIDED TIMER</span><span class="meta-pill">EVERY DAY</span>' }
     };
 
     document.getElementById('header-label').textContent = labels[session].label;
     document.getElementById('header-h1').innerHTML = labels[session].h1;
     document.getElementById('header-meta').innerHTML = labels[session].meta;
 
-    const colors = { am: 'var(--red)', pm: 'var(--blue)', bw: 'var(--green)', daily: 'var(--fire)', arms: 'var(--purple)', gym: 'var(--teal)', abs: 'var(--pink)' };
+    const colors = { am: 'var(--red)', pm: 'var(--blue)', bw: 'var(--green)', daily: 'var(--fire)', arms: 'var(--purple)', gym: 'var(--teal)', abs: 'var(--pink)', deep: 'var(--indigo)' };
     document.getElementById('start-btn').style.background = colors[session];
 
     // Fresh checklist every time a session is opened.
@@ -3522,7 +3608,7 @@
     document.getElementById('complete-btn').classList.remove('ready');
 
     // hide all panels
-    ['am','pm','bw','daily','arms','gym','abs'].forEach(s =>
+    ['am','pm','bw','daily','arms','gym','abs','deep'].forEach(s =>
       document.getElementById('panel-' + s).classList.remove('active')
     );
 
@@ -3559,6 +3645,49 @@
     ABS_CIRCUIT.map((ex, i) => Object.assign({}, ex, { round: round, step: i + 1 }))
   ), []);
 
+  // ── DEEP CORE ──
+  // Male pelvic floor protocol. Structured around four things generic "kegel"
+  // routines tend to miss: slow- AND fast-twitch work, graded sub-maximal
+  // control, trained relaxation (a hypertonic floor is associated with worse
+  // ejaculatory control, not better), and loading the floor while standing.
+  // Every block is 60s, so the queue reads as a clean 15:00.
+  const DEEP_CORE = [
+    { phase: 'PRIME', name: 'Breath Reset',
+      note: 'Lie or sit. Hand on the belly. Inhale 4s — belly rises, floor softens down. Exhale 6s. Nothing else moves.', duration: 60 },
+    { phase: 'PRIME', name: 'Isolation Check',
+      note: 'Gentle 3s lifts. Draw the base of the penis IN and up — it should nod. Glutes, thighs and belly stay completely still.', duration: 60 },
+
+    { phase: 'ENDURANCE', name: 'Hold · 5s',
+      note: '6 reps — squeeze 5s at ~60%, release FULLY for 5s. Keep breathing the whole time.', duration: 60 },
+    { phase: 'ENDURANCE', name: 'Hold · 8s',
+      note: '4 reps — squeeze 8s at ~75%, release 7s. If the lift fades before 8s, shorten the hold rather than straining.', duration: 60 },
+    { phase: 'ENDURANCE', name: 'Hold · 10s',
+      note: '4 reps — 10s squeeze, 5s release. This is the tonic endurance that supports rigidity.', duration: 60 },
+    { phase: 'ENDURANCE', name: 'Hold · 10s — Set 2',
+      note: '4 more — 10s on, 5s off. The last two will burn. Hold the quality, not just the clock.', duration: 60 },
+
+    { phase: 'POWER', name: 'Quick Flicks',
+      note: '30 reps — 1s hard snap, 1s complete release. Sharp as a blink. The release is half of every rep.', duration: 60 },
+    { phase: 'POWER', name: 'The Elevator',
+      note: '6 reps — climb 25% → 50% → 75%, hold 3s at the top, then step back DOWN in three stages. Graded control.', duration: 60 },
+    { phase: 'POWER', name: 'Flick + Lock',
+      note: '6 reps — three fast flicks, then one 6s hold. Trains the reflex burst and the sustained hold together.', duration: 60 },
+
+    { phase: 'CONTROL', name: 'Reverse Kegel',
+      note: '6 reps — inhale and gently LENGTHEN the floor down and out, 5s, then 5s neutral. Gentle: no bearing down or straining.', duration: 60 },
+    { phase: 'CONTROL', name: 'Contract → Let Go',
+      note: '4 reps — 5s firm hold, then 10s of deliberate, total release. Letting go on command is the trained skill.', duration: 60 },
+    { phase: 'CONTROL', name: 'Standing Holds',
+      note: 'Stand up. 4 reps — 10s hold, 5s release. Gravity makes the same contraction noticeably harder.', duration: 60 },
+
+    { phase: 'FINISH', name: 'Standing Flicks',
+      note: 'Still standing. 30 fast snaps, 1s on / 1s off. Knees soft, glutes quiet — no cheating now.', duration: 60 },
+    { phase: 'FINISH', name: 'Max Ladder',
+      note: '2 reps — build to maximum over 5s, hold 15s, then release for 10s. Everything left in the tank.', duration: 60 },
+    { phase: 'FINISH', name: 'Down-Regulate',
+      note: 'Done. Slow belly breathing, floor completely soft and heavy. Never finish a session clenched.', duration: 60 }
+  ];
+
   // Both timed circuits share one engine; only the exercise list, the DOM id
   // suffix and the counter wording differ.
   const INTERVAL_SESSIONS = {
@@ -3571,6 +3700,11 @@
       exercises: absExercises,
       suffix: '-abs',
       label: (i, ex) => 'ROUND ' + ex.round + ' · EXERCISE ' + ex.step + ' OF ' + ABS_CIRCUIT.length
+    },
+    deep: {
+      exercises: DEEP_CORE,
+      suffix: '-deep',
+      label: (i, ex, total) => ex.phase + ' · ' + (i + 1) + ' OF ' + total
     }
   };
 
@@ -3765,7 +3899,8 @@
     daily: 'The Blitz',
     arms:  'Arm Destroyer',
     gym:   'Gym Destroyer',
-    abs:   'Core Shredder'
+    abs:   'Core Shredder',
+    deep:  'Deep Core'
   };
 
   // ── Local-date helpers ──
@@ -4110,7 +4245,7 @@
 
   // XP is derived from the session facts already stored, so it recomputes
   // identically on any device and needs no extra columns.
-  const TYPE_XP = { am: 40, pm: 20, bw: 25, daily: 15, arms: 30, gym: 60, abs: 20 };
+  const TYPE_XP = { am: 40, pm: 20, bw: 25, daily: 15, arms: 30, gym: 60, abs: 20, deep: 25 };
 
   function sessionXP(log) {
     return Math.round((log.duration_seconds || 0) / 60) * 2 + (TYPE_XP[log.session_type] || 20);
@@ -4166,7 +4301,7 @@
     { id: 'ten',      icon: '🎖️', name: 'Ten Down',     desc: 'Complete 10 sessions',               test: c => c.logs.length >= 10 },
     { id: 'fifty',    icon: '🏅', name: 'Fifty Club',   desc: 'Complete 50 sessions',               test: c => c.logs.length >= 50 },
     { id: 'hundred',  icon: '🏆', name: 'Centurion',    desc: 'Complete 100 sessions',              test: c => c.logs.length >= 100 },
-    { id: 'all6',     icon: '🌐', name: 'All Rounder',  desc: 'Try all 7 workouts',                 test: c => c.types.size >= 7 },
+    { id: 'all6',     icon: '🌐', name: 'All Rounder',  desc: 'Try 7 different workouts',           test: c => c.types.size >= 7 },
     { id: 'hour',     icon: '⏳', name: 'Iron Hour',    desc: 'One session of 60+ minutes',         test: c => c.longestSession >= 3600 },
     { id: 'early',    icon: '🌅', name: 'Early Bird',   desc: 'Finish a session before 7am',        test: c => c.early },
     { id: 'night',    icon: '🦉', name: 'Night Owl',    desc: 'Finish a session after 9pm',         test: c => c.night },
@@ -4427,7 +4562,8 @@
     daily: 'High Intensity Interval Training',
     arms:  'Traditional Strength Training',
     gym:   'Traditional Strength Training',
-    abs:   'Core Training'
+    abs:   'Core Training',
+    deep:  'Core Training'
   };
 
   function healthItem(l) {
