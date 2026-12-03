@@ -1174,6 +1174,8 @@
 
   .superset-block.arms-block { border-left-color: var(--purple); }
   .superset-block.arms-block .superset-label { background: var(--purple-dark); }
+  .superset-block.deep-block { border-left-color: var(--indigo); }
+  .superset-block.deep-block .superset-label { background: var(--indigo-dark); }
 
   .ss-connector.purple span { color: var(--purple); }
   .ss-connector.purple .ss-connector-line { background: var(--purple); }
@@ -2826,56 +2828,186 @@
 ════════════════════════════ -->
 <div class="session-panel" id="panel-deep">
 
-  <div class="blitz-intro">
-    <div class="blitz-intro-title">🧘 DEEP CORE CONTROL</div>
-    <div class="blitz-intro-text">
-      15 minutes of pelvic floor training — the muscle group behind erectile rigidity and
-      ejaculatory control. Strength work, reflex speed, and the ability to fully let go.<br>
-      The release phases are not rest. Learning to relax the floor on command is half of
-      what builds control, so the timer never stops.
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">PHASE 01</div>
+      <div class="phase-title">PRIME</div>
+      <div class="phase-time">0–1 MIN</div>
+    </div>
+    <div class="superset-block deep-block" id="dc0">
+      <div class="superset-label" onclick="toggleDone('dc0')">
+        <span class="ss-tag">Breath Sync · 45s · Straight Into Work</span>
+        <span class="ss-check">☐</span>
+      </div>
+      <div class="exercises">
+        <div class="exercise-row">
+          <div><div class="ex-name">Diaphragm ↔ Floor Sync</div><div class="ex-note">Inhale 4s — belly expands, floor lengthens DOWN. Exhale 6s — floor recoils up. Re-establish the coupling, then work.</div></div>
+          <div><div class="ex-sets">:45</div><div class="ex-reps">continuous</div></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- LIVE INTERVAL DISPLAY -->
-  <div class="interval-display">
-    <div class="interval-num" id="interval-num-deep">PRIME · 1 OF 15</div>
-    <div class="interval-exercise-name" id="interval-ex-name-deep">BREATH RESET</div>
-    <div class="interval-exercise-note" id="interval-ex-note-deep">Hand on belly. Inhale 4s, exhale 6s.</div>
-    <div class="interval-countdown" id="interval-countdown-deep">60</div>
-    <div class="interval-type-tag" id="interval-type-tag-deep">▶ PRESS START TO BEGIN</div>
-    <div class="interval-progress-bar"><div id="interval-fill-deep"></div></div>
-    <div class="interval-controls">
-      <button class="interval-btn" id="blitz-start-btn-deep" onclick="toggleBlitz()">▶ START</button>
-      <button class="interval-btn" id="blitz-reset-btn-deep" onclick="resetBlitz()">Reset</button>
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">PHASE 02</div>
+      <div class="phase-title">ENDURANCE</div>
+      <div class="phase-time">1–6 MIN</div>
+    </div>
+    <div class="superset-block deep-block" id="dc1">
+      <div class="superset-label" onclick="toggleDone('dc1')">
+        <span class="ss-tag">Ladder A · 3 Rounds · 10s between</span>
+        <span class="ss-check">☐</span>
+      </div>
+      <div class="exercises">
+        <div class="exercise-row">
+          <div><div class="ex-name">Long Hold @ 70%</div><div class="ex-note">Firm, not maximal. Release fully between reps — the drop should be as deliberate as the lift.</div></div>
+          <div><div class="ex-sets">3×10s</div><div class="ex-reps">full release</div></div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="ex-name">Long Hold @ 50%</div><div class="ex-note">Longer and lighter. When the lift starts to fade, that is your true endurance ceiling — stop there, do not strain.</div></div>
+          <div><div class="ex-sets">3×20s</div><div class="ex-reps">full release</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="superset-block deep-block" id="dc2">
+      <div class="superset-label" onclick="toggleDone('dc2')">
+        <span class="ss-tag">Ladder B · 2 Rounds · No rest between</span>
+        <span class="ss-check">☐</span>
+      </div>
+      <div class="exercises">
+        <div class="exercise-row">
+          <div><div class="ex-name">Sustained @ 40%</div><div class="ex-note">Half effort, held long. This is the tonic quality that has to last, not the max squeeze.</div></div>
+          <div><div class="ex-sets">2×30s</div><div class="ex-reps">hold</div></div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="ex-name">Breath-Loaded Hold</div><div class="ex-note">Hold at 50% and keep breathing normally the whole time. Any breath-hold means you have switched to bracing.</div></div>
+          <div><div class="ex-sets">2×20s</div><div class="ex-reps">keep breathing</div></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- EXERCISE QUEUE -->
-  <div class="exercise-queue" id="exercise-queue-deep">
-    <!-- populated by JS -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">PHASE 03</div>
+      <div class="phase-title">POWER</div>
+      <div class="phase-time">6–10 MIN</div>
+    </div>
+    <div class="superset-block deep-block" id="dc3">
+      <div class="superset-label" onclick="toggleDone('dc3')">
+        <span class="ss-tag">Fast Twitch · 4 Rounds · 20s between</span>
+        <span class="ss-check">☐</span>
+      </div>
+      <div class="exercises">
+        <div class="exercise-row">
+          <div><div class="ex-name">Max Snaps</div><div class="ex-note">1s hard snap, 1s total release. Sharp as a blink. The release is half of every rep.</div></div>
+          <div><div class="ex-sets">4×15</div><div class="ex-reps">explosive</div></div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="ex-name">Double Pulse</div><div class="ex-note">Two fast snaps straight into one 3s hold. Trains burst and brace as one unit.</div></div>
+          <div><div class="ex-sets">4×10</div><div class="ex-reps">burst + hold</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="superset-block deep-block" id="dc4">
+      <div class="superset-label" onclick="toggleDone('dc4')">
+        <span class="ss-tag">Graded Control · 3 Rounds · 15s between</span>
+        <span class="ss-check">☐</span>
+      </div>
+      <div class="exercises">
+        <div class="exercise-row">
+          <div><div class="ex-name">The Elevator</div><div class="ex-note">25% → 50% → 75%, hold 3s at the top, then step back DOWN in three clean stages.</div></div>
+          <div><div class="ex-sets">3×1</div><div class="ex-reps">up + down</div></div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="ex-name">Reverse Elevator</div><div class="ex-note">Start at 75% and descend 50 → 25 → 0 in clean steps without collapsing. Harder than going up.</div></div>
+          <div><div class="ex-sets">3×1</div><div class="ex-reps">controlled drop</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">PHASE 04</div>
+      <div class="phase-title">CONTROL</div>
+      <div class="phase-time">10–14 MIN</div>
+    </div>
+    <div class="superset-block deep-block" id="dc5">
+      <div class="superset-label" onclick="toggleDone('dc5')">
+        <span class="ss-tag">Lengthening · 3 Rounds · No rest</span>
+        <span class="ss-check">☐</span>
+      </div>
+      <div class="exercises">
+        <div class="exercise-row">
+          <div><div class="ex-name">Reverse Kegel</div><div class="ex-note">Inhale and gently lengthen the floor down and out for 5s, then 5s neutral. Gentle — never bear down or strain.</div></div>
+          <div><div class="ex-sets">3×6</div><div class="ex-reps">5s out</div></div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="ex-name">Contract → Total Release</div><div class="ex-note">5s firm hold, then a full 10s of deliberate letting go. Letting go on command is the skill that carries over.</div></div>
+          <div><div class="ex-sets">3×4</div><div class="ex-reps">10s release</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="superset-block deep-block" id="dc6">
+      <div class="superset-label" onclick="toggleDone('dc6')">
+        <span class="ss-tag">Standing · 2 Rounds · 20s between</span>
+        <span class="ss-check">☐</span>
+      </div>
+      <div class="exercises">
+        <div class="exercise-row">
+          <div><div class="ex-name">Standing Long Hold</div><div class="ex-note">On your feet. Same contraction against gravity — noticeably harder, and where real carryover comes from.</div></div>
+          <div><div class="ex-sets">2×15s</div><div class="ex-reps">hold</div></div>
+        </div>
+        <div class="exercise-row">
+          <div><div class="ex-name">Standing Snaps</div><div class="ex-note">Knees soft, glutes and thighs completely quiet. No cheating this late in the session.</div></div>
+          <div><div class="ex-sets">2×20</div><div class="ex-reps">explosive</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">PHASE 05</div>
+      <div class="phase-title">RELEASE</div>
+      <div class="phase-time">14–15 MIN</div>
+    </div>
+    <div class="superset-block deep-block" id="dc7">
+      <div class="superset-label" onclick="toggleDone('dc7')">
+        <span class="ss-tag">Down-Regulate · 60s · Non-negotiable</span>
+        <span class="ss-check">☐</span>
+      </div>
+      <div class="exercises">
+        <div class="exercise-row">
+          <div><div class="ex-name">Full Release Breathing</div><div class="ex-note">Slow belly breathing, floor completely soft and heavy. Never finish clenched — this is what stops the floor going chronically tight.</div></div>
+          <div><div class="ex-sets">:60</div><div class="ex-reps">let go</div></div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="divider"></div>
 
   <div class="notes-box deep-notes">
-    <div class="notes-title">🎯 FINDING THE RIGHT MUSCLE</div>
+    <div class="notes-title">⚡ EXECUTION STANDARDS</div>
     <ul class="notes-list">
-      <li><b>The action:</b> draw the base of the penis <i>in and up</i> while tightening as if stopping gas. In a mirror the base retracts and the scrotum lifts slightly. That nod is the correct contraction.</li>
-      <li><b>Not this:</b> clenching the glutes, squeezing the thighs, sucking in the stomach, or bearing down. If your body visibly moves, you are using the wrong muscles.</li>
-      <li><b>Keep breathing.</b> Holding your breath recruits the wrong system and caps how hard the floor can actually work. Exhale into the effort.</li>
-      <li><b>One-off check only:</b> stopping your urine mid-stream identifies the muscle, but never use it as the exercise — repeated interruption risks incomplete emptying and infection.</li>
+      <li><b>Never hold your breath.</b> The most common error even in people who have trained this for years. A breath-hold switches you from lifting to bracing and caps what the floor can actually do. Exhale into effort.</li>
+      <li><b>Release is a rep, not a rest.</b> Every prescribed release time is work. If you only count the holds you are training half the pattern.</li>
+      <li><b>Percentages are the point.</b> Most of this is sub-maximal on purpose. Being able to pick 40% and stay there is worth more than another max squeeze.</li>
+      <li><b>Nothing else moves.</b> Glutes, thighs and stomach stay quiet all the way to the standing work.</li>
     </ul>
   </div>
 
   <div class="notes-box deep-notes">
-    <div class="notes-title">⚡ WHY IT'S BUILT THIS WAY</div>
+    <div class="notes-title">🎯 WHY IT'S BUILT THIS WAY</div>
     <ul class="notes-list">
-      <li><b>Two fibre types, two jobs.</b> Long holds build the tonic endurance that supports rigidity; fast flicks train the reflex burst used for control. Training only one leaves half the result.</li>
-      <li><b>Release is the skill.</b> A chronically tight (hypertonic) floor is associated with <i>worse</i> ejaculatory control, not better. Reverse kegels and the contract→let-go drill are in here deliberately.</li>
-      <li><b>Graded, not just maximal.</b> The Elevator trains hitting 25/50/75% on demand. Control is the ability to choose an intensity, not only to squeeze hard.</li>
-      <li><b>Standing is harder.</b> Working against gravity late in the session is where real-world carryover comes from.</li>
-      <li><b>Timeline:</b> trials of male pelvic floor rehab ran 12 weeks before judging results. Expect weeks, not days — daily consistency beats intensity here.</li>
-      <li><b>Back off if it hurts.</b> Pelvic pain, aching, or symptoms getting worse suggests an already-overactive floor. That needs a pelvic floor physiotherapist, not more squeezing.</li>
+      <li><b>Two fibre types, two jobs.</b> Sustained holds build the tonic endurance behind rigidity; fast snaps train the reflex burst used for control. Train one and you get half the result.</li>
+      <li><b>Lengthening is deliberate.</b> A chronically tight floor is associated with <i>worse</i> ejaculatory control, not better — so Phase 04 and the down-regulate are load-bearing parts of the plan, not cool-down filler.</li>
+      <li><b>Standing late.</b> Loading the floor against gravity at the end is where the carryover to real positions comes from.</li>
+      <li><b>Timeline:</b> trials of male pelvic floor rehab ran about 12 weeks before judging results. Daily consistency beats intensity — expect weeks, not days.</li>
+      <li><b>Back off if it hurts.</b> Pelvic ache or symptoms worsening points to an already-overactive floor, which needs a pelvic floor physiotherapist rather than more squeezing.</li>
     </ul>
   </div>
 
@@ -3645,49 +3777,6 @@
     ABS_CIRCUIT.map((ex, i) => Object.assign({}, ex, { round: round, step: i + 1 }))
   ), []);
 
-  // ── DEEP CORE ──
-  // Male pelvic floor protocol. Structured around four things generic "kegel"
-  // routines tend to miss: slow- AND fast-twitch work, graded sub-maximal
-  // control, trained relaxation (a hypertonic floor is associated with worse
-  // ejaculatory control, not better), and loading the floor while standing.
-  // Every block is 60s, so the queue reads as a clean 15:00.
-  const DEEP_CORE = [
-    { phase: 'PRIME', name: 'Breath Reset',
-      note: 'Lie or sit. Hand on the belly. Inhale 4s — belly rises, floor softens down. Exhale 6s. Nothing else moves.', duration: 60 },
-    { phase: 'PRIME', name: 'Isolation Check',
-      note: 'Gentle 3s lifts. Draw the base of the penis IN and up — it should nod. Glutes, thighs and belly stay completely still.', duration: 60 },
-
-    { phase: 'ENDURANCE', name: 'Hold · 5s',
-      note: '6 reps — squeeze 5s at ~60%, release FULLY for 5s. Keep breathing the whole time.', duration: 60 },
-    { phase: 'ENDURANCE', name: 'Hold · 8s',
-      note: '4 reps — squeeze 8s at ~75%, release 7s. If the lift fades before 8s, shorten the hold rather than straining.', duration: 60 },
-    { phase: 'ENDURANCE', name: 'Hold · 10s',
-      note: '4 reps — 10s squeeze, 5s release. This is the tonic endurance that supports rigidity.', duration: 60 },
-    { phase: 'ENDURANCE', name: 'Hold · 10s — Set 2',
-      note: '4 more — 10s on, 5s off. The last two will burn. Hold the quality, not just the clock.', duration: 60 },
-
-    { phase: 'POWER', name: 'Quick Flicks',
-      note: '30 reps — 1s hard snap, 1s complete release. Sharp as a blink. The release is half of every rep.', duration: 60 },
-    { phase: 'POWER', name: 'The Elevator',
-      note: '6 reps — climb 25% → 50% → 75%, hold 3s at the top, then step back DOWN in three stages. Graded control.', duration: 60 },
-    { phase: 'POWER', name: 'Flick + Lock',
-      note: '6 reps — three fast flicks, then one 6s hold. Trains the reflex burst and the sustained hold together.', duration: 60 },
-
-    { phase: 'CONTROL', name: 'Reverse Kegel',
-      note: '6 reps — inhale and gently LENGTHEN the floor down and out, 5s, then 5s neutral. Gentle: no bearing down or straining.', duration: 60 },
-    { phase: 'CONTROL', name: 'Contract → Let Go',
-      note: '4 reps — 5s firm hold, then 10s of deliberate, total release. Letting go on command is the trained skill.', duration: 60 },
-    { phase: 'CONTROL', name: 'Standing Holds',
-      note: 'Stand up. 4 reps — 10s hold, 5s release. Gravity makes the same contraction noticeably harder.', duration: 60 },
-
-    { phase: 'FINISH', name: 'Standing Flicks',
-      note: 'Still standing. 30 fast snaps, 1s on / 1s off. Knees soft, glutes quiet — no cheating now.', duration: 60 },
-    { phase: 'FINISH', name: 'Max Ladder',
-      note: '2 reps — build to maximum over 5s, hold 15s, then release for 10s. Everything left in the tank.', duration: 60 },
-    { phase: 'FINISH', name: 'Down-Regulate',
-      note: 'Done. Slow belly breathing, floor completely soft and heavy. Never finish a session clenched.', duration: 60 }
-  ];
-
   // Both timed circuits share one engine; only the exercise list, the DOM id
   // suffix and the counter wording differ.
   const INTERVAL_SESSIONS = {
@@ -3700,11 +3789,6 @@
       exercises: absExercises,
       suffix: '-abs',
       label: (i, ex) => 'ROUND ' + ex.round + ' · EXERCISE ' + ex.step + ' OF ' + ABS_CIRCUIT.length
-    },
-    deep: {
-      exercises: DEEP_CORE,
-      suffix: '-deep',
-      label: (i, ex, total) => ex.phase + ' · ' + (i + 1) + ' OF ' + total
     }
   };
 

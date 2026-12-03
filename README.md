@@ -162,8 +162,8 @@ Finishing a session banks it:
 
 - Any timed session — hit **✔ DONE** in the timer bar (needs at least 30s on the
   clock, so a stray tap doesn't log a workout).
-- **The Blitz**, **Core Shredder** and **Deep Core** — log themselves
-  automatically when the circuit runs to the end.
+- **The Blitz** and **Core Shredder** — log themselves automatically when the
+  circuit runs to the end.
 
 The homepage dashboard then shows the current and best day streak, total
 sessions, total time trained, and a month calendar where each day is shaded by
